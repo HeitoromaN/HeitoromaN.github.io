@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<script>document.documentElement.classList.add("js")</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heitor Chagas Feitosa · Negócios, dados e tecnologia</title>
+<meta name="description" content="Heitor Chagas Feitosa, estudante de Gestão de Negócios e Inovação na Fatec Sebrae e estagiário de Customer Service na Suzano.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0B1426; --navy2:#101C36; --deep:#15295A; --royal:#2F6BFF; --royal2:#5B8CFF;
+  --gold:#C5A059; --gold2:#E9C46A; --slate:#64748B; --slate-l:#9AA8BD;
+  --bg:#F5F8FF; --white:#FFFFFF; --line:#DFE6F3; --ink:#0B1426;
+  --head:"Plus Jakarta Sans",system-ui,sans-serif; --sans:"Inter",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{background:var(--bg);color:#334155;font-family:var(--sans);font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--gold2);color:var(--navy)}
+.wrap{max-width:1140px;margin:0 auto;padding:0 32px}
+.progress{position:fixed;left:0;top:0;height:3px;width:0;background:linear-gradient(90deg,var(--gold),var(--gold2));z-index:60}
+
+.nav{position:sticky;top:0;z-index:50;background:rgba(11,20,38,.9);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.07)}
+.nav .wrap{display:flex;align-items:center;gap:26px;height:64px}
+.logo{font-family:var(--head);font-weight:800;color:#fff;font-size:16px;display:flex;align-items:center;gap:10px}
+.logo i{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--royal),var(--deep));display:grid;place-items:center;font-style:normal;font-size:12px;color:var(--gold2);border:1px solid rgba(233,196,106,.45)}
+.nav ul{display:flex;gap:24px;list-style:none;margin-left:auto}
+.nav ul a{font-size:14px;color:var(--slate-l);position:relative}
+.nav ul a::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;background:var(--gold2);transform:scaleX(0);transition:transform .25s}
+.nav ul a:hover{color:#fff}.nav ul a:hover::after{transform:scaleX(1)}
+.btn{display:inline-flex;align-items:center;gap:8px;font-family:var(--sans);font-weight:600;font-size:14px;padding:13px 22px;border-radius:12px;border:1px solid transparent;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s}
+.btn:hover{transform:translateY(-3px)}
+.btn.gold{background:linear-gradient(135deg,var(--gold2),var(--gold));color:var(--navy);box-shadow:0 10px 26px rgba(233,196,106,.28)}
+.btn.royal{background:var(--royal);color:#fff;box-shadow:0 10px 26px rgba(47,107,255,.35)}
+.btn.line{border-color:rgba(255,255,255,.28);color:#fff;background:rgba(255,255,255,.04)}
+.btn.line:hover{border-color:var(--gold2)}
+.btn.sm{padding:9px 14px;font-size:13px;box-shadow:none}
+
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--royal)}
+.eyebrow::before{content:"";width:26px;height:2px;background:currentColor}
+.dark .eyebrow,.hero .eyebrow,.contact .eyebrow{color:var(--gold2)}
+.h2{font-family:var(--head);font-weight:800;font-size:clamp(32px,4.4vw,48px);line-height:1.08;color:var(--ink);letter-spacing:-1px;margin-top:10px}
+.h2 .hl{color:var(--royal)}
+.lead{font-size:17px;color:var(--slate);max-width:640px;margin-top:14px}
+section{padding:110px 0;position:relative}
+.dark{background:var(--navy);color:#CBD5E1}
+
+.split .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em}
+.split .w>span{display:inline-block;transform:translateY(105%);transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.split.in .w>span{transform:none}
+
+.hero{background:radial-gradient(1200px 600px at 85% 10%,#1C3A7A 0%,transparent 60%),radial-gradient(900px 500px at 0% 100%,#1A2F63 0%,transparent 55%),var(--navy);color:#CBD5E1;padding:84px 0 90px;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+.hero h1{font-family:var(--head);font-weight:800;font-size:clamp(46px,6.4vw,82px);line-height:.98;color:#fff;letter-spacing:-2px;margin-top:20px}
+.hero h1 .g{color:var(--gold2)}
+.hero .role{font-size:21px;color:#E2E8F0;margin-top:20px;max-width:560px;line-height:1.5}
+.rot{display:inline-grid;vertical-align:bottom;color:var(--gold2);font-weight:600}
+.rot span{grid-area:1/1;opacity:0;transform:translateY(60%);transition:opacity .5s,transform .5s;white-space:nowrap}
+.rot span.on{opacity:1;transform:none}
+.rot span.out{opacity:0;transform:translateY(-60%)}
+.hero .quote{margin-top:24px;max-width:540px;border-left:3px solid var(--gold2);padding-left:16px;color:var(--slate-l);font-size:16px}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.hero .facts{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px}
+.hero .facts span{font-size:13px;color:#DCE4F2;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:999px;padding:6px 12px}
+.stack{position:relative;height:540px;justify-self:center;width:min(420px,100%)}
+.stack figure{position:absolute;inset:0 30px 40px 30px;border-radius:22px;overflow:hidden;border:3px solid #fff;box-shadow:0 30px 70px rgba(0,0,0,.45);transition:transform .9s cubic-bezier(.2,.8,.2,1),opacity .9s,filter .9s;background:#0F1B33}
+.stack figure img{width:100%;height:100%;object-fit:cover}
+.stack figure figcaption{position:absolute;left:14px;bottom:14px;background:rgba(11,20,38,.82);color:#fff;font-size:12.5px;font-weight:600;padding:6px 11px;border-radius:999px;backdrop-filter:blur(4px)}
+.stack figure[data-pos="0"]{transform:rotate(0) translate(0,0);z-index:3}
+.stack figure[data-pos="1"]{transform:rotate(6deg) translate(34px,10px) scale(.94);z-index:2;filter:brightness(.7)}
+.stack figure[data-pos="2"]{transform:rotate(-7deg) translate(-34px,18px) scale(.9);z-index:1;filter:brightness(.55)}
+.stack figure[data-pos="hide"]{transform:rotate(-7deg) translate(-34px,18px) scale(.9);opacity:0;z-index:0}
+.stack figure[data-pos="out"]{transform:rotate(-14deg) translate(-130px,40px) scale(.85);opacity:0;z-index:4}
+.stack .dots{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:7px}
+.stack .dots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.3);transition:all .3s}
+.stack .dots i.on{width:24px;border-radius:6px;background:var(--gold2)}
+.badge-now{position:absolute;right:0;top:34px;z-index:5;background:#fff;color:var(--ink);border-radius:14px;padding:12px 16px;box-shadow:0 20px 40px rgba(0,0,0,.3);font-size:13px;line-height:1.35}
+.badge-now b{display:block;font-family:var(--head);font-size:15px}
+.badge-now span{color:var(--slate)}
+.badge-now i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#22C55E;margin-right:6px;animation:ping 2s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(34,197,94,.6)}70%{box-shadow:0 0 0 9px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
+
+.names{background:var(--royal);color:#fff;overflow:hidden;padding:18px 0;transform:rotate(-1.2deg);margin:-14px -10px 0;position:relative;z-index:3;box-shadow:0 14px 40px rgba(47,107,255,.3)}
+.names .t{display:flex;gap:34px;width:max-content;animation:slide 34s linear infinite;font-family:var(--head);font-weight:800;font-size:30px;letter-spacing:-.5px;white-space:nowrap;align-items:center}
+.names .t b{color:var(--gold2);font-size:18px}
+.names2{transform:rotate(-1.2deg);margin:0 -10px;overflow:hidden;padding:10px 0 0}
+.names2 .t{display:flex;gap:34px;width:max-content;animation:slide 40s linear infinite reverse;font-family:var(--head);font-weight:800;font-size:30px;white-space:nowrap;color:transparent;-webkit-text-stroke:1.2px rgba(47,107,255,.45)}
+
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:70px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px 24px;position:relative;overflow:hidden;transition:transform .3s,box-shadow .3s}
+.stat:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(47,107,255,.12)}
+.stat::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(var(--royal),var(--gold2))}
+.stat b{font-family:var(--head);font-weight:800;font-size:46px;line-height:1;color:var(--navy);display:block}
+.stat span{display:block;font-size:13.5px;margin-top:10px;color:var(--slate);line-height:1.45}
+
+.tl{position:relative;margin-top:64px}
+.tl .rail,.tl .fill{position:absolute;left:50%;top:0;width:3px;transform:translateX(-50%);border-radius:3px}
+.tl .rail{bottom:0;background:var(--line)}
+.tl .fill{height:0;background:linear-gradient(var(--royal),var(--gold2))}
+.step{display:grid;grid-template-columns:1fr 1fr;gap:70px;position:relative;margin-bottom:64px;align-items:center}
+.step .dot{position:absolute;left:50%;top:50%;width:18px;height:18px;border-radius:50%;background:#fff;border:4px solid var(--line);transform:translate(-50%,-50%);transition:border-color .4s,background .4s,box-shadow .4s;z-index:2}
+.step.lit .dot{border-color:var(--gold2);background:var(--royal);box-shadow:0 0 0 7px rgba(47,107,255,.15)}
+.step.alt .card{order:2}
+.step .card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px 28px;position:relative;transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .7s,box-shadow .3s}
+.step .card:hover{box-shadow:0 22px 50px rgba(11,20,38,.1)}
+.step .year{position:absolute;right:20px;top:14px;font-family:var(--head);font-weight:800;font-size:44px;letter-spacing:-2px;color:transparent;-webkit-text-stroke:1.2px rgba(47,107,255,.25)}
+.step .when{font-size:12.5px;font-weight:700;color:var(--royal);letter-spacing:.06em;text-transform:uppercase}
+.step h3{font-family:var(--head);font-weight:800;font-size:22px;color:var(--ink);line-height:1.25;margin-top:6px;max-width:80%}
+.step .org{font-size:14px;color:var(--slate);margin-top:3px}
+.step p{font-size:14.5px;margin-top:10px;line-height:1.6}
+.step ul{margin-top:10px;padding-left:18px;font-size:14.5px}
+.step li{margin:3px 0}.step li::marker{color:var(--gold)}
+.step .media{border-radius:18px;overflow:hidden;aspect-ratio:4/3;box-shadow:0 22px 50px rgba(11,20,38,.18);cursor:zoom-in;clip-path:inset(0 100% 0 0 round 18px);transition:clip-path 1.1s cubic-bezier(.7,0,.2,1)}
+.step.in .media{clip-path:inset(0 0 0 0 round 18px)}
+.step .media img{width:100%;height:100%;object-fit:cover;transform:scale(1.15);transition:transform 1.6s cubic-bezier(.2,.8,.2,1)}
+.step.in .media img{transform:scale(1.02)}
+.step .media:hover img{transform:scale(1.1)}
+.step .media2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.step .media2 .media{aspect-ratio:3/4}
+.step .media2 .media:nth-child(2){transition-delay:.18s;margin-top:34px}
+.js .step .card{opacity:0;transform:translateY(30px)}
+.js .step.in .card{opacity:1;transform:none}
+.step .big{font-family:var(--head);font-weight:800;font-size:clamp(70px,9vw,120px);line-height:1;letter-spacing:-4px;color:transparent;-webkit-text-stroke:2px var(--gold2);text-align:center}
+.step .big small{display:block;font-size:14px;letter-spacing:.14em;-webkit-text-stroke:0;color:var(--slate);font-family:var(--sans);font-weight:600;text-transform:uppercase;margin-top:6px}
+
+.proj-wrap{background:var(--navy);overflow:hidden}
+.proj{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.proj .ph{position:relative;border-radius:24px;overflow:visible;aspect-ratio:4/5;cursor:zoom-in}
+.proj .ph .frame{position:absolute;inset:0;border-radius:24px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.45)}
+.proj .ph .frame img{width:100%;height:118%;object-fit:cover;object-position:50% 25%;will-change:transform}
+.proj .ph .tag{position:absolute;left:18px;top:18px;z-index:2;background:var(--gold2);color:var(--navy);font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:7px 12px;border-radius:999px}
+.proj .mini{position:absolute;right:-20px;bottom:-24px;width:46%;border-radius:16px;overflow:hidden;border:4px solid var(--navy);box-shadow:0 20px 40px rgba(0,0,0,.4);z-index:2}
+.proj h3{font-family:var(--head);font-weight:800;font-size:clamp(28px,3.4vw,40px);color:#fff;line-height:1.12;margin-top:12px;letter-spacing:-.6px}
+.proj p{margin-top:16px;font-size:16px;color:#C3CEDE}
+.proj blockquote{margin-top:22px;font-family:var(--head);font-weight:700;font-size:22px;line-height:1.35;color:#fff;border-left:3px solid var(--gold2);padding-left:16px}
+.proj .cols{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:24px}
+.proj h4{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold2)}
+.proj ul{margin-top:8px;padding-left:16px;font-size:14.5px;color:#C3CEDE}
+.proj li{margin:3px 0}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.chips span{font-size:12.5px;padding:6px 11px;border-radius:999px;border:1px solid rgba(91,140,255,.35);background:rgba(47,107,255,.12);color:#DCE6FF;transition:background .2s}
+.chips span:hover{background:rgba(47,107,255,.3)}
+.light .chips span{background:#EEF3FF;border-color:#D3DEF8;color:var(--deep)}
+.team{font-size:13.5px;color:var(--slate-l);margin-top:18px}
+
+.events{display:grid;grid-template-columns:1fr 1fr 1fr;gap:22px;margin-top:50px}
+.ev{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;transition:transform .35s,box-shadow .35s}
+.ev:hover{box-shadow:0 26px 60px rgba(47,107,255,.16)}
+.ev .ph{aspect-ratio:4/3;overflow:hidden;cursor:zoom-in;position:relative}
+.ev .ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s}
+.ev:hover .ph img{transform:scale(1.08)}
+.ev.in-view .ph img{animation:kb 16s ease-in-out infinite alternate}
+.ev .ph .tag{position:absolute;left:14px;top:14px;background:var(--royal);color:#fff;font-size:11.5px;font-weight:700;padding:5px 10px;border-radius:999px}
+.ev .body{padding:22px 24px 24px}
+.ev h4{font-family:var(--head);font-weight:800;font-size:20px;color:var(--ink);line-height:1.25}
+.ev p{font-size:14.5px;margin-top:8px;line-height:1.6}
+.more{background:linear-gradient(160deg,var(--deep),var(--navy));border-radius:20px;padding:26px;color:#C3CEDE}
+.more h4{font-family:var(--head);font-weight:800;font-size:20px;color:#fff}
+.more ul{list-style:none;margin-top:12px}
+.more li{padding:10px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:14px;transition:padding .2s}
+.more li:hover{padding-left:6px}
+.more li:last-child{border-bottom:0}
+.more li b{color:#fff;font-weight:600}
+.more li span{display:block;font-size:12.5px;color:var(--slate-l)}
+
+.reels{background:var(--navy2);padding:40px 0;overflow:hidden;display:grid;gap:16px}
+.reel{display:flex;gap:16px;width:max-content;animation:slide 60s linear infinite}
+.reel.rev{animation-direction:reverse;animation-duration:70s}
+.reels:hover .reel{animation-play-state:paused}
+.reel figure{position:relative;flex:none;width:270px;height:190px;border-radius:14px;overflow:hidden;cursor:zoom-in}
+.reel figure img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.reel figure:hover img{transform:scale(1.08)}
+.reel figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px 12px 10px;font-size:12.5px;font-weight:600;color:#fff;background:linear-gradient(transparent,rgba(11,20,38,.9))}
+
+.rec{max-width:900px;margin:0 auto;text-align:center}
+.rec .mark{font-family:var(--head);font-weight:800;font-size:110px;line-height:.6;color:var(--gold2);display:block}
+.rec p{font-family:var(--head);font-weight:700;font-size:clamp(22px,2.8vw,30px);line-height:1.4;color:#fff;margin-top:18px}
+.rec .who{margin-top:20px;font-size:14px;color:var(--slate-l)}
+.rec .who b{color:var(--gold2)}
+
+.edu{display:grid;grid-template-columns:1.1fr .9fr;gap:22px;margin-top:50px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:20px;padding:28px}
+.panel h4{font-family:var(--head);font-weight:800;font-size:19px;color:var(--ink)}
+.list{list-style:none;margin-top:10px}
+.list li{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.list li:last-child{border-bottom:0}
+.list li b{color:var(--ink);font-weight:600}
+.list li span{color:var(--royal);white-space:nowrap;font-size:13px;font-weight:600}
+
+.contact{background:radial-gradient(900px 500px at 50% 0%,#1E3F86 0%,transparent 65%),var(--navy);text-align:center;overflow:hidden}
+.contact h2{font-family:var(--head);font-weight:800;font-size:clamp(38px,6vw,68px);color:#fff;letter-spacing:-1.5px;line-height:1.02;margin-top:12px}
+.contact h2 .g{color:var(--gold2)}
+.contact p{max-width:540px;margin:16px auto 0;color:var(--slate-l)}
+.socials{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:34px}
+.social{display:flex;align-items:center;gap:12px;min-width:230px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:14px 18px;color:#fff;text-align:left;transition:transform .25s,border-color .25s,background .25s}
+.social:hover{transform:translateY(-4px);border-color:var(--gold2);background:rgba(255,255,255,.09)}
+.social .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;flex:none}
+.social .ic svg{width:22px;height:22px}
+.social small{display:block;font-size:12px;color:var(--slate-l)}
+.social b{font-family:var(--head);font-size:15px;word-break:break-all}
+.social.li .ic{background:#0A66C2}.social.ig .ic{background:linear-gradient(45deg,#F58529,#DD2A7B,#8134AF)}.social.wa .ic{background:#25D366}
+footer{background:var(--navy);border-top:1px solid rgba(255,255,255,.07);text-align:center;padding:20px;font-size:13px;color:var(--slate)}
+
+dialog{border:0;border-radius:22px;max-width:720px;width:calc(100% - 32px);padding:0;margin:auto;background:#fff;color:#334155;box-shadow:0 40px 90px rgba(0,0,0,.4)}
+dialog::backdrop{background:rgba(11,20,38,.65);backdrop-filter:blur(4px)}
+.q{padding:30px 32px}
+.q-top{display:flex;justify-content:space-between;align-items:center}
+.q-head{display:flex;gap:16px;align-items:center;margin-top:16px}
+.q-head img{width:70px;height:70px;border-radius:50%;object-fit:cover;object-position:50% 20%;border:3px solid var(--gold2)}
+.q-head h3{font-family:var(--head);font-size:24px;color:var(--ink);line-height:1.15}
+.q-head p{font-size:13.5px;color:var(--slate)}
+.q h5{font-size:11.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--royal);margin:18px 0 6px}
+.q ul{padding-left:18px;font-size:14.5px}
+.q li{margin:5px 0}.q li::marker{color:var(--gold)}
+.q .ctas{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.x{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-size:18px;color:var(--ink)}
+
+.zoom{position:fixed;inset:0;background:rgba(11,20,38,.93);display:none;place-items:center;z-index:100;padding:30px;cursor:zoom-out}
+.zoom.on{display:grid}
+.zoom img{max-height:90vh;max-width:95vw;border-radius:12px}
+
+@keyframes kb{0%{transform:scale(1)}100%{transform:scale(1.09) translate(-1.5%,-1.5%)}}
+@keyframes slide{to{transform:translateX(-50%)}}
+.js .rv{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+
+@media (max-width:980px){
+  section{padding:84px 0}
+  .hero .wrap,.proj,.edu{grid-template-columns:1fr}
+  .stack{order:-1;height:430px;width:min(340px,92%)}
+  .stats{grid-template-columns:1fr 1fr}
+  .events{grid-template-columns:1fr 1fr}
+  .nav ul{display:none}.nav .btn{margin-left:auto}
+  .tl .rail,.tl .fill{left:9px;transform:none}
+  .step{grid-template-columns:1fr;gap:18px;padding-left:38px;margin-bottom:46px}
+  .step .dot{left:10px;top:30px}
+  .step.alt .card{order:0}
+  .step .big{text-align:left;font-size:72px}
+  .proj .mini{right:10px;bottom:-18px}
+}
+@media (max-width:640px){
+  .wrap{padding:0 20px}
+  .hero .role{font-size:19px}
+  .stats{grid-template-columns:1fr}
+  .events{grid-template-columns:1fr}
+  .stack{height:380px}
+  .badge-now{right:-4px;top:12px;padding:9px 12px}
+  .names .t,.names2 .t{font-size:22px}
+  .proj .cols{grid-template-columns:1fr}
+  .reel figure{width:200px;height:145px}
+  .step .media2 .media:nth-child(2){margin-top:20px}
+  .q{padding:24px 20px}
+  .nav .btn span{display:none}
+  .social{min-width:0;width:100%}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.js .rv,.js .step .card{opacity:1;transform:none}.split .w>span{transform:none}.step .media{clip-path:none}}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#topo"><i>HF</i>Heitor Chagas Feitosa</a>
+    <ul>
+      <li><a href="#trajetoria">Trajetória</a></li>
+      <li><a href="#projeto">Projeto</a></li>
+      <li><a href="#eventos">Eventos</a></li>
+      <li><a href="#formacao">Formação</a></li>
+      <li><a href="#contato">Contato</a></li>
+    </ul>
+    <button class="btn gold sm" type="button" data-open-quick style="gap:0">Resumo<span>&nbsp;para recrutadores</span></button>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="topo">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow rv">Gestão de Negócios e Inovação · Fatec Sebrae</span>
+      <h1 class="split" data-split>Heitor Chagas <span class="g">Feitosa</span></h1>
+      <p class="role rv">Estagiário na Suzano, onde trabalho com<br><span class="rot" id="rot"><span class="on">exportação de papel</span><span>pedidos e cotas</span><span>Supply Chain</span><span>clientes no exterior</span></span></p>
+      <p class="quote rv">"Gosto especialmente de entender problemas, organizar informações e transformar dados em decisões e soluções mais eficientes."</p>
+      <div class="ctas rv">
+        <a class="btn gold" href="#trajetoria">Ver minha trajetória</a>
+        <button class="btn line" type="button" data-open-quick>Resumo para recrutadores</button>
+      </div>
+      <div class="facts rv"><span>São Paulo</span><span>Excel · SQL · CRM</span><span>Ferramentas de IA</span><span>Ex-aluno do Instituto PROA</span></div>
+    </div>
+    <div class="stack rv" id="stack">
+      <div class="badge-now"><b><i></i>Suzano</b><span>Supply Chain · desde ago/2026</span></div>
+      <figure><img src="assets/heitor.jpg" alt="Foto de Heitor Chagas Feitosa" style="object-position:50% 20%"><figcaption>Heitor</figcaption></figure>
+      <figure><img src="assets/fotos/suzano.jpg" alt="Heitor na Suzano" style="object-position:30% 40%"><figcaption>Suzano</figcaption></figure>
+      <figure><img src="assets/fotos/clearit.jpg" alt="Heitor apresentando projeto" style="object-position:50% 20%"><figcaption>Apresentação na Pulse Mais</figcaption></figure>
+      <figure><img src="assets/fotos/proa-demoday.jpg" alt="Demoday do PROA" style="object-position:50% 40%"><figcaption>Demoday do PROA</figcaption></figure>
+      <figure><img src="assets/fotos/rededor.jpg" alt="Estágio na Rede D'Or" style="object-position:50% 40%"><figcaption>Rede D'Or</figcaption></figure>
+      <div class="dots" id="dots"></div>
+    </div>
+  </div>
+</section>
+
+<div class="names" aria-hidden="true"><div class="t" id="names"></div></div>
+<div class="names2" aria-hidden="true"><div class="t" id="names2"></div></div>
+
+<div class="wrap">
+  <div class="stats">
+    <div class="stat rv"><b data-count="4">4</b><span>empresas na trajetória: Econ, RE/MAX, Rede D'Or e Suzano</span></div>
+    <div class="stat rv"><b data-count="8.8" data-dec="1">8,8</b><span>de nota na graduação em Gestão de Negócios e Inovação</span></div>
+    <div class="stat rv"><b data-count="3">3</b><span>programas de desenvolvimento: Instituto PROA, Pulse Mais e KOlabora</span></div>
+    <div class="stat rv"><b data-count="7">7</b><span>pessoas no squad em que fui Product Owner, num desafio real da Clear IT</span></div>
+  </div>
+</div>
+
+<section id="trajetoria">
+  <div class="wrap">
+    <span class="eyebrow rv">Trajetória</span>
+    <h2 class="h2 split" data-split>Do técnico em Administração <span class="hl">até a Suzano</span></h2>
+    <p class="lead rv">As etapas na ordem em que aconteceram. Role a página e acompanhe a linha.</p>
+    <div class="tl" id="tl">
+      <div class="rail"></div><div class="fill" id="fill"></div>
+      <div class="step">
+        <span class="dot"></span>
+        <div class="card"><span class="year">21</span><span class="when">2021 a 2023</span><h3>Técnico em Administração</h3><div class="org">ETEC, ensino médio integrado</div><p>Estudei gestão, processos administrativos, finanças, marketing e logística. Meu TCC foi sobre a importância da ergonomia no home office.</p></div>
+        <div class="big">ETEC<small>onde tudo começou</small></div>
+      </div>
+      <div class="step alt">
+        <span class="dot"></span>
+        <div class="card"><span class="year">24</span><span class="when">Mar a jul de 2024</span><h3>Agente imobiliário</h3><div class="org">Econ Construtora e Incorporadora · Interlagos</div><ul><li>Atendimento e pós-venda para fortalecer a fidelização dos clientes</li><li>Análise de informações para atrair oportunidades e clientes</li><li>Trabalho nos dias de lançamento dos empreendimentos da região</li></ul></div>
+        <div class="media"><img src="assets/fotos/econ.jpg" alt="Heitor no dia de lançamento de um empreendimento da Econ" loading="lazy" style="object-position:50% 25%"></div>
+      </div>
+      <div class="step">
+        <span class="dot"></span>
+        <div class="card"><span class="year">24</span><span class="when">2024</span><h3>Instituto PROA · Proprofissão</h3><div class="org">Programa de formação para jovens, com o Senac</div><p>Foi aqui que comecei de verdade. Concluí os módulos de comunicação com a turma em novembro e, em dezembro, apresentamos nosso projeto no Demoday de encerramento. Pelo programa fiz também o curso de Desenvolvedor Web Java, concluído em março de 2025.</p></div>
+        <div class="media2"><div class="media"><img src="assets/fotos/proa-turma.jpg" alt="Turma do Instituto PROA" loading="lazy"></div><div class="media"><img src="assets/fotos/proa-demoday.jpg" alt="Equipe no palco do Demoday do PROA" loading="lazy" style="object-position:40% 50%"></div></div>
+      </div>
+      <div class="step alt">
+        <span class="dot"></span>
+        <div class="card"><span class="year">24</span><span class="when">Ago de 2024 a jul de 2027</span><h3>Gestão de Negócios e Inovação</h3><div class="org">Fatec Sebrae</div><p>Graduação tecnológica com projetos interdisciplinares de modelagem de negócios, gestão de projetos, processos, marketing, finanças, operações e tecnologias digitais.</p></div>
+        <div class="big">8,8<small>nota na Fatec Sebrae</small></div>
+      </div>
+      <div class="step">
+        <span class="dot"></span>
+        <div class="card"><span class="year">25</span><span class="when">Set a out de 2025</span><h3>Business Development Representative</h3><div class="org">RE/MAX · time de Growth</div><ul><li>Prospecção e qualificação de candidatos a franqueado em São Paulo, com BANT e rapport</li><li>Gestão de oportunidades no CRM e no Econodata</li><li>Apoio aos times de Expansão e Marketing de Performance</li></ul></div>
+        <div class="big">BDR<small>vendas consultivas</small></div>
+      </div>
+      <div class="step alt">
+        <span class="dot"></span>
+        <div class="card"><span class="year">25</span><span class="when">Out de 2025 a jun de 2026</span><h3>Estagiário de análise comercial</h3><div class="org">Rede D'Or São Luiz</div><ul><li>Organizei e atualizei informações comerciais em sistemas internos e planilhas</li><li>Apoiei a gestão de contratos com clientes corporativos</li><li>Participei de reuniões de alinhamento e prospecção, ajudando na comunicação entre áreas</li></ul></div>
+        <div class="media"><img src="assets/fotos/rededor.jpg" alt="Heitor no onboarding do Programa de Estágio Rede D'Or 2025" loading="lazy" style="object-position:50% 40%"></div>
+      </div>
+      <div class="step">
+        <span class="dot"></span>
+        <div class="card"><span class="year">26</span><span class="when">2026</span><h3>Programa Pulse Mais</h3><div class="org">Formação de seis meses em tecnologia, IA e negócios</div><p>Tive mentoria, aulas com profissionais de tecnologia e um desafio real da Clear IT, em que fui Product Owner do meu squad. Depois de concluir, voltei para contar aos novos mentores como a mentoria tinha sido importante para mim.</p></div>
+        <div class="media"><img src="assets/fotos/squad.jpg" alt="Squad trabalhando no projeto da Pulse Mais" loading="lazy"></div>
+      </div>
+      <div class="step alt">
+        <span class="dot"></span>
+        <div class="card"><span class="year">26</span><span class="when">Ago de 2026 até hoje</span><h3>Estagiário de Customer Service ME</h3><div class="org">Suzano · Supply Chain</div><ul><li>Apoio a gestão de pedidos de exportação de papel</li><li>Ajustes e características de pedidos e alocação de cotas</li><li>Contato diário com Logística, Transporte, Suprimentos, Marketing, Planejamento de Demanda, Master Planning e PCP</li></ul></div>
+        <div class="media"><img src="assets/fotos/suzano.jpg" alt="Heitor na recepção da Suzano" loading="lazy" style="object-position:40% 35%"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projeto" class="dark proj-wrap">
+  <div class="wrap proj">
+    <div class="ph rv" id="projph">
+      <div class="frame"><img src="assets/fotos/clearit.jpg" alt="Heitor apresentando o projeto do Squad Zimbra" loading="lazy"></div>
+      <span class="tag">Product Owner</span>
+      <div class="mini"><img src="assets/fotos/squad.jpg" alt="Squad Zimbra trabalhando" loading="lazy"></div>
+    </div>
+    <div>
+      <span class="eyebrow rv">Pulse Mais · Clear IT · 2026</span>
+      <h3 class="split" data-split>Uma plataforma para padronizar a pré-venda</h3>
+      <p class="rv">A Clear IT trouxe um problema real: o processo de pré-vendas precisava ser mais eficiente e padronizado. Com o Squad Zimbra, criamos uma plataforma que apoia os consultores desde a qualificação do cliente até a análise de dados e os insights para reuniões e propostas técnicas. Também fizemos a Clear AI, uma interface em que dá para consultar tudo isso em linguagem natural.</p>
+      <blockquote class="rv">"Antes de pensar na solução, é preciso entender profundamente o problema."</blockquote>
+      <div class="cols rv">
+        <div><h4>Meu papel</h4><ul><li>Product Owner do squad</li><li>Ponte entre negócio, estratégia, produto e tecnologia</li><li>Apresentação final para a Clear IT no Instituto Minerva</li></ul></div>
+        <div><h4>Ferramentas</h4><div class="chips"><span>GitHub</span><span>Spec-as-Code</span><span>Cursor</span><span>Devin</span><span>Lovable</span><span>Google Antigravity</span></div></div>
+      </div>
+      <p class="team rv">Squad: Adrielly, Eric Dantas, Gisliane Leão, Letícia Mazini, Thais Aparecida e eu.</p>
+    </div>
+  </div>
+</section>
+
+<section id="eventos">
+  <div class="wrap">
+    <span class="eyebrow rv">Eventos</span>
+    <h2 class="h2 split" data-split>Onde estive <span class="hl">em 2026</span></h2>
+    <p class="lead rv">Imersões, mentorias e eventos de carreira que me aproximaram de empresas e profissionais.</p>
+    <div class="events">
+      <article class="ev rv" data-tilt>
+        <div class="ph"><img src="assets/fotos/b3.jpg" alt="Palco do B3 Career Summit 2026" loading="lazy" style="object-position:50% 20%"><span class="tag">B3</span></div>
+        <div class="body"><h4>B3 Career Summit 2026</h4><p>Conheci de perto a estrutura da bolsa e o que acontece com uma ordem de compra antes de ela aparecer na tela do investidor.</p></div>
+      </article>
+      <article class="ev rv" data-tilt>
+        <div class="ph"><img src="assets/fotos/cocacola.jpg" alt="Heitor na imersão do Projeto KOlabora" loading="lazy" style="object-position:50% 20%"><span class="tag">Coca-Cola FEMSA</span></div>
+        <div class="body"><h4>Imersão e mentoria</h4><p>Um dia no escritório pelo Projeto KOlabora, do Instituto Coca-Cola Brasil com o Atados. Saí com um mentor: João Neves, coordenador de Marketing na Coca-Cola.</p></div>
+      </article>
+      <div class="more rv">
+        <h4>Outros eventos e programas</h4>
+        <ul>
+          <li><b>Carreira de Excelência</b><span>Na Prática · selecionado no processo seletivo</span></li>
+          <li><b>Conferência de Carreira 2026</b><span>Na Prática</span></li>
+          <li><b>Vivo de Portas Abertas</b><span>Sede da Vivo</span></li>
+          <li><b>Inteli</b><span>Parceria com a Pulse Mais</span></li>
+          <li><b>Carreiras em Tecnologia</b><span>Roda de conversa na FIA Business School</span></li>
+          <li><b>Feira de Recrutamento de Empresas Chinesas</b><span>2025</span></li>
+          <li><b>Visita ao Grupo Carrefour</b><span>Com o Instituto PROA, 2024</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="reels" aria-label="Fotos">
+  <div class="reel" id="reelA"></div>
+  <div class="reel rev" id="reelB"></div>
+</div>
+
+<section class="dark">
+  <div class="wrap">
+    <div class="rec">
+      <span class="mark rv">"</span>
+      <p class="split" data-split>Heitor possui uma capacidade notável de articular suas ideias de maneira clara e eficaz, tanto em apresentações orais quanto em trabalhos escritos.</p>
+      <div class="who rv"><b>Julio Santos</b> · professor e gestor de projetos educacionais no PROA (Senac), em recomendação no LinkedIn</div>
+    </div>
+  </div>
+</section>
+
+<section id="formacao" class="light">
+  <div class="wrap">
+    <span class="eyebrow rv">Formação</span>
+    <h2 class="h2 split" data-split>Cursos, certificados <span class="hl">e competências</span></h2>
+    <div class="edu">
+      <div class="panel rv">
+        <h4>Formação e certificados</h4>
+        <ul class="list">
+          <li><b>Gestão de Negócios e Inovação · Fatec Sebrae</b><span>2024 a 2027</span></li>
+          <li><b>Técnico em Administração · ETEC</b><span>2021 a 2023</span></li>
+          <li><b>Proprofissão · Instituto PROA</b><span>2024</span></li>
+          <li><b>Desenvolvedor Web Java · Senac</b><span>2025</span></li>
+          <li><b>Programa Pulse Mais</b><span>2026</span></li>
+          <li><b>Excel do Básico ao Avançado · Senac</b><span>2025</span></li>
+          <li><b>Fundamentos em Programação de E-commerce · Senai</b><span>2024</span></li>
+          <li><b>Comunicação, Produtividade e Relacionamento interpessoal · Alura</b><span>2026</span></li>
+          <li><b>Inglês, 280 horas · Wizard by Pearson</b><span>2023</span></li>
+        </ul>
+      </div>
+      <div class="panel rv">
+        <h4>Competências</h4>
+        <div class="chips">
+          <span>Excel</span><span>SQL</span><span>CRM</span><span>Ferramentas de IA</span><span>Análise de dados</span><span>Gestão de projetos</span><span>Prospecção (BANT, SPIN)</span><span>Atendimento e pós-venda</span><span>Supply Chain</span><span>Comunicação</span><span>Tomada de decisão</span>
+        </div>
+        <h4 style="margin-top:26px">Interesses</h4>
+        <p style="margin-top:8px;font-size:14.5px">Eficiência operacional, experiência do cliente, dados e aplicação prática de tecnologia aos negócios.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contato">
+  <div class="wrap">
+    <span class="eyebrow rv">Contato</span>
+    <h2 class="split" data-split>Vamos <span class="g">conversar</span></h2>
+    <p class="rv">Moro em São Paulo. Pode me chamar por qualquer um destes canais.</p>
+    <div class="socials rv">
+      <a class="social wa" href="https://wa.me/5511991810504" target="_blank" rel="noopener">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.15l-.3-.18-3 .78.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.25-.12-1.47-.72-1.7-.8-.23-.09-.4-.13-.56.12-.17.25-.65.8-.8.97-.14.17-.3.19-.54.06a6.7 6.7 0 0 1-3.3-2.9c-.25-.43.25-.4.71-1.33.08-.16.04-.3-.02-.43l-.76-1.83c-.2-.48-.4-.41-.56-.42h-.48a.92.92 0 0 0-.66.31 2.8 2.8 0 0 0-.87 2.07 4.86 4.86 0 0 0 1.02 2.58 11.1 11.1 0 0 0 4.25 3.76c1.58.68 2.2.74 3 .62.48-.07 1.47-.6 1.68-1.18.2-.58.2-1.08.14-1.18-.06-.1-.23-.17-.48-.29z"/></svg></span>
+        <span><small>WhatsApp</small><b>(11) 99181-0504</b></span>
+      </a>
+      <a class="social li" href="https://www.linkedin.com/in/heitor-chagas-feitosa/" target="_blank" rel="noopener">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="#fff"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05C20.6 8.65 21 11.3 21 14.7V21h-4v-5.6c0-1.33-.02-3.05-1.86-3.05-1.86 0-2.14 1.45-2.14 2.95V21H9z"/></svg></span>
+        <span><small>LinkedIn</small><b>heitor-chagas-feitosa</b></span>
+      </a>
+      <a class="social ig" href="https://www.instagram.com/nomedesnecessariamente_grande/" target="_blank" rel="noopener">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#fff"/></svg></span>
+        <span><small>Instagram</small><b>@nomedesnecessariamente_grande</b></span>
+      </a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>© 2026 Heitor Chagas Feitosa</footer>
+
+<dialog id="quick" aria-labelledby="q-title">
+  <div class="q">
+    <div class="q-top"><span class="eyebrow">Resumo para recrutadores</span><button class="x" type="button" data-close aria-label="Fechar">&times;</button></div>
+    <div class="q-head"><img src="assets/heitor.jpg" alt=""><div><h3 id="q-title">Heitor Chagas Feitosa</h3><p>Gestão de Negócios e Inovação na Fatec Sebrae · estagiário na Suzano · São Paulo</p></div></div>
+    <h5>O que faço na prática</h5>
+    <ul>
+      <li><b>Suzano (desde ago/2026):</b> apoio a gestão de pedidos de exportação de papel, ajustes de pedidos e alocação de cotas, em contato com Logística, PCP, Planejamento de Demanda e outras áreas.</li>
+      <li><b>Rede D'Or (out/2025 a jun/2026):</b> organização de informações comerciais, apoio à gestão de contratos e reuniões com clientes corporativos.</li>
+      <li><b>RE/MAX (2025):</b> prospecção e qualificação de candidatos a franqueado com BANT, CRM e Econodata.</li>
+      <li><b>Pulse Mais (2026):</b> Product Owner de um squad de 7 pessoas num desafio real da Clear IT.</li>
+    </ul>
+    <h5>Ferramentas</h5>
+    <div class="chips light"><span>Excel</span><span>SQL</span><span>CRM</span><span>Ferramentas de IA</span></div>
+    <div class="ctas"><a class="btn royal sm" href="https://wa.me/5511991810504" target="_blank" rel="noopener">WhatsApp</a><a class="btn gold sm" href="https://www.linkedin.com/in/heitor-chagas-feitosa/" target="_blank" rel="noopener">LinkedIn</a></div>
+  </div>
+</dialog>
+
+<div class="zoom" id="zoom"><img alt=""></div>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // títulos palavra por palavra
+  document.querySelectorAll('[data-split]').forEach(el => {
+    const wrapWords = node => {
+      [...node.childNodes].forEach(ch => {
+        if (ch.nodeType === 3) {
+          const frag = document.createDocumentFragment();
+          ch.textContent.split(/(\s+)/).forEach(t => {
+            if (!t) return;
+            if (/^\s+$/.test(t)) { frag.appendChild(document.createTextNode(t)); return; }
+            const w = document.createElement('span'); w.className = 'w'; const i = document.createElement('span'); i.textContent = t; w.appendChild(i); frag.appendChild(w);
+          });
+          ch.replaceWith(frag);
+        } else if (ch.nodeType === 1) wrapWords(ch);
+      });
+    };
+    wrapWords(el);
+    el.querySelectorAll('.w>span').forEach((s, i) => s.style.transitionDelay = (i * 55) + 'ms');
+  });
+
+  // faixas de nomes
+  const names = ['Instituto PROA','Fatec Sebrae','Rede D\'Or','Suzano','Pulse Mais','Clear IT','B3','Coca-Cola FEMSA','RE/MAX','Senac'];
+  const line = names.map(n => `<span>${n}</span><b>&#9670;</b>`).join('');
+  document.getElementById('names').innerHTML = line + line;
+  document.getElementById('names2').innerHTML = (names.slice().reverse().map(n => `<span>${n}</span>`).join('')).repeat(2);
+
+  // faixas de fotos
+  const fotos = [['proa-turma','Turma do Instituto PROA'],['proa-demoday','Demoday do PROA'],['rededor','Estágio na Rede D\'Or'],['squad','Squad na Pulse Mais'],['clearit','Apresentação para a Clear IT'],['b3','B3 Career Summit'],['cocacola','Imersão KOlabora'],['suzano','Suzano'],['econ','Lançamento na Econ']];
+  const fig = arr => arr.map(([f,c]) => `<figure><img src="assets/fotos/${f}.jpg" alt="" loading="lazy"><figcaption>${c}</figcaption></figure>`).join('');
+  const a = fig(fotos), b = fig(fotos.slice(4).concat(fotos.slice(0,4)));
+  document.getElementById('reelA').innerHTML = a + a;
+  document.getElementById('reelB').innerHTML = b + b;
+
+  // pilha de fotos do topo
+  const stack = document.getElementById('stack'), figs = [...stack.querySelectorAll('figure')], dots = document.getElementById('dots');
+  figs.forEach(() => dots.appendChild(document.createElement('i')));
+  let cur = 0;
+  const lay = () => figs.forEach((f, i) => { const p = (i - cur + figs.length) % figs.length; f.dataset.pos = p < 3 ? p : 'hide'; dots.children[i].classList.toggle('on', i === cur); });
+  lay();
+  if (!reduce) setInterval(() => { figs[cur].dataset.pos = 'out'; cur = (cur + 1) % figs.length; setTimeout(lay, 380); }, 3600);
+
+  // palavra que alterna
+  const rot = [...document.querySelectorAll('#rot span')]; let ri = 0;
+  if (!reduce) setInterval(() => { const prev = rot[ri]; prev.classList.remove('on'); prev.classList.add('out'); ri = (ri + 1) % rot.length; rot[ri].classList.remove('out'); rot[ri].classList.add('on'); setTimeout(() => prev.classList.remove('out'), 500); }, 2400);
+
+  // entradas
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15 });
+  document.querySelectorAll('.rv, [data-split], .step').forEach((el, i) => { if (el.classList.contains('rv')) el.style.transitionDelay = (i % 3) * 80 + 'ms'; io.observe(el); });
+  const vio = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('in-view', e.isIntersecting)), { threshold: .25 });
+  document.querySelectorAll('.ev').forEach(el => vio.observe(el));
+
+  // contadores
+  const cio = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return; cio.unobserve(e.target);
+    const el = e.target, end = parseFloat(el.dataset.count), dec = +(el.dataset.dec || 0); if (reduce) return;
+    const t0 = performance.now(), dur = 1300;
+    const step = t => { const p = Math.min(1, (t - t0) / dur), v = end * (1 - Math.pow(1 - p, 3)); el.textContent = dec ? v.toFixed(dec).replace('.', ',') : Math.round(v); if (p < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  }), { threshold: .6 });
+  document.querySelectorAll('[data-count]').forEach(el => cio.observe(el));
+
+  // rolagem: progresso, linha dourada e parallax
+  const prog = document.getElementById('progress'), tl = document.getElementById('tl'), fill = document.getElementById('fill'), steps = [...document.querySelectorAll('.step')], pimg = document.querySelector('#projph .frame img');
+  const onScroll = () => {
+    const h = document.documentElement; prog.style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + '%';
+    const r = tl.getBoundingClientRect(), mid = innerHeight * 0.6;
+    fill.style.height = (Math.max(0, Math.min(1, (mid - r.top) / r.height)) * 100) + '%';
+    steps.forEach(s => s.classList.toggle('lit', s.querySelector('.dot').getBoundingClientRect().top < mid));
+    if (pimg && !reduce) { const pr = pimg.parentElement.getBoundingClientRect(); const k = (pr.top + pr.height / 2 - innerHeight / 2) / innerHeight; pimg.style.transform = `translateY(${k * -60 - 30}px)`; }
+  };
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  // inclinação leve nos cards de evento
+  if (!reduce && matchMedia('(hover:hover)').matches) document.querySelectorAll('[data-tilt]').forEach(c => {
+    c.addEventListener('mousemove', e => { const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; c.style.transform = `perspective(900px) rotateY(${x * 6}deg) rotateX(${-y * 6}deg) translateY(-6px)`; });
+    c.addEventListener('mouseleave', () => c.style.transform = '');
+  });
+
+  // resumo
+  const dlg = document.getElementById('quick');
+  document.querySelectorAll('[data-open-quick]').forEach(b => b.addEventListener('click', () => dlg.showModal()));
+  dlg.querySelector('[data-close]').addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+
+  // ampliar fotos
+  const zoom = document.getElementById('zoom'), zi = zoom.querySelector('img');
+  document.addEventListener('click', e => { const img = e.target.closest('.media img, .ev .ph img, .proj .ph img, .reel img'); if (img) { zi.src = img.src; zoom.classList.add('on'); } });
+  zoom.addEventListener('click', () => zoom.classList.remove('on'));
+  addEventListener('keydown', e => { if (e.key === 'Escape') zoom.classList.remove('on'); });
+})();
+</script>
+</body>
+</html>
